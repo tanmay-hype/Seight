@@ -1,20 +1,64 @@
-#Python
+# ----------------------
+# Python
+# ----------------------
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+*$py.class
 
-#virtual ENv
+# ----------------------
+# Virtual Environment
+# ----------------------
 venv/
+env/
+ENV/
+
+# Explicit safety (optional but good)
+venv/Scripts/
+venv/Lib/site-packages/
+
+# ----------------------
+# Environment variables
+# ----------------------
 .env
+.env.*
 
-#os
+# ----------------------
+# VS Code
+# ----------------------
+.vscode/
+
+# ----------------------
+# OS files
+# ----------------------
 .DS_Store
+Thumbs.db
 
-#Database
-*.db
-
-#LOgs
+# ----------------------
+# Logs
+# ----------------------
 *.log
 
-#Scripts
-*.sh
+# ----------------------
+# Database
+# ----------------------
+*.db
+*.sqlite3
+
+# ----------------------
+# Python build files
+# ----------------------
+build/
+dist/
+*.egg-info/
+
+# ----------------------
+# Testing / coverage
+# ----------------------
+.coverage
+htmlcov/
+.pytest_cache/
+
+# ----------------------
+# Alembic (optional tweak later)
+# ----------------------
+alembic/versions/*.pyc
