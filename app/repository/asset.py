@@ -1,0 +1,20 @@
+from sqlalchemy.orm import Session
+from app.models.asset import Asset
+
+def add_asset(db: Session, portfolio_id: int, data):
+    asset = Asset(**data.dict().values(), portfolio_id=portfolio_id )
+    db.add(asset)
+    db.commit()
+    db.refresh(asset)
+    return asset
+
+def get_assets(db: Session, portfolio_id: int):
+    return db.query(Asset).filter(Asset.portfolio_id == portfolio_id).all()
+
+#**data.dict().values() is used to unpack the values of 
+# the AssetCreate object into a dictionary, which is then
+#  passed as keyword arguments to the Asset constructor. 
+# This allows us to create an Asset instance with the same 
+# fields as the AssetCreate schema, without having to manually 
+# specify each field.
+
