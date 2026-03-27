@@ -1,10 +1,11 @@
 from fastapi import FastAPI
-from app.api import auth
+from app.api import auth, user
 from app.db.init_db import init_db
 
 app = FastAPI()
 
 app.include_router(auth.router)
+app.include_router(user.router)
 
 @app.on_event("startup")
 def on_startup():
