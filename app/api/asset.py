@@ -1,3 +1,5 @@
+from datetime import date
+
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.core.dependencies import get_current_user
@@ -10,11 +12,11 @@ router = APIRouter(prefix="/asset", tags=["Asset"])
 @router.post("/{portfolio_id}")
 def add_new_asset(
     portfolio_id: int,
-    asset: AssetCreate,
+    data: AssetCreate,
     db: Session = Depends(get_db),
     user = Depends(get_current_user)
 ):
-    return add_asset(db, portfolio_id, asset.name, asset.type, asset.quantity, asset.buy_price)
+    return add_asset(db, portfolio_id, data)
 
 @router.get("/{portfolio_id}")
 def get_portfolio_assets(

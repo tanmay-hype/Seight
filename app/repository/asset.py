@@ -2,7 +2,13 @@ from sqlalchemy.orm import Session
 from app.models.asset import Asset
 
 def add_asset(db: Session, portfolio_id: int, data):
-    asset = Asset(**data.dict().values(), portfolio_id=portfolio_id )
+    asset = Asset(
+        portfolio_id=portfolio_id,
+        name=data.name,
+        type=data.type,
+        quantity=data.quantity,
+        buy_price=data.buy_price
+    )
     db.add(asset)
     db.commit()
     db.refresh(asset)
