@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-
+from app.core.security import create_access_token
 from app.db.deps import get_db
 from app.repository.user import get_user_by_email, create_user
 from app.schemas.user import UserCreate, UserLogin
@@ -34,4 +34,9 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
    if not verify_password(user.password, db_user.password):
          raise HTTPException(status_code=401, detail="Invalid email or password")
 
-   return {"message": "Login successful", "user_id": db_user.id }
+   token = create_access_token(data={"sub": db_user.email })
+
+   return{
+        "access_token": token,
+        "token_type": "bearer"
+   }
