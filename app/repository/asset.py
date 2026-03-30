@@ -15,7 +15,7 @@ def add_asset(db: Session, portfolio_id: int, data):
     return asset
 
 def get_assets(db: Session, portfolio_id: int):
-    return db.query(Asset).filter(Asset.portfolio_id == portfolio_id).all()
+    return db.query(Asset).filter(Asset.portfolio_id == portfolio_id, Asset.is_deleted == False).all()
 
 #**data.dict().values() is used to unpack the values of 
 # the AssetCreate object into a dictionary, which is then

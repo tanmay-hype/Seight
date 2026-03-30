@@ -13,5 +13,9 @@ def get_user_portfolios(db: Session, user_id: int):
 
 def delete_portfolio(db: Session, portfolio):
     portfolio.is_deleted = True
+
+    for asset in portfolio.assets:
+        asset.is_deleted = True
+        
     db.commit()
     return {"message": "Portfolio deleted successfully"}
