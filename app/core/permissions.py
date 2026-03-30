@@ -2,7 +2,7 @@ from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from app.models.portfolio import Portfolio
 
-def verify_portfolio_ownership(db: Session, portfolio_id: int, user_id: int):
+def verify_portfolio_owner(db: Session, portfolio_id: int, user_id: int):
     portfolio = db.query(Portfolio).filter(Portfolio.id == portfolio_id).first()
     if not portfolio:
         raise HTTPException(status_code=404, detail="Portfolio not found")
