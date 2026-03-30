@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Boolean, Column, Integer, String
 from app.db.base import base
 from sqlalchemy.orm import relationship
 
@@ -11,3 +11,4 @@ class User(base):
     role = Column(String, default="user")
 
     portfolios = relationship("Portfolio", cascade="all, delete")
+    is_deleted = Column(Boolean, default=False)

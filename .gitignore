@@ -62,3 +62,5 @@ htmlcov/
 # Alembic (optional tweak later)
 # ----------------------
 alembic/versions/*.pyc
+alembic/__pycache__/
+alembic/*.pyc

@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy import Boolean, Column, Integer, String, ForeignKey
 from app.db.base import base
 
 class Asset(base):
@@ -11,3 +11,4 @@ class Asset(base):
     buy_price = Column(Integer)
     
     portfolio_id = Column(Integer, ForeignKey("portfolios.id"))
+    is_deleted = Column(Boolean, default=False)

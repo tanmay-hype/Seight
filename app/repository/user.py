@@ -12,6 +12,6 @@ def create_user(db: Session, email: str, password: str):
     return user
 
 def delete_user(db: Session, user):
-    db.delete(user)
+    user.is_deleted = True
     db.commit()
     return {"message": "User deleted successfully"}
