@@ -19,6 +19,7 @@ venv/Lib/site-packages/
 # ----------------------
 # Environment variables
 # ----------------------
+Seight-venv/
 .env
 .env.*
 
