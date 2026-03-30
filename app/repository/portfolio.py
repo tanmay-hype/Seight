@@ -10,3 +10,8 @@ def create_portfolio(db: Session, name: str, user_id: int):
 
 def get_user_portfolios(db: Session, user_id: int):
     return db.query(Portfolio).filter(Portfolio.user_id == user_id).all()
+
+def delete_portfolio(db: Session, portfolio):
+    db.delete(portfolio)
+    db.commit()
+    return {"message": "Portfolio deleted successfully"}
